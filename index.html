@@ -460,6 +460,156 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* ====== CALENDAR ====== */
+  .cal-goal-banner {
+    background: linear-gradient(135deg, #EEF2FF, #F5F0FF);
+    border: 1px solid #C7D2FE;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+  }
+  .cal-goal-banner:hover { box-shadow: 0 4px 16px rgba(79,110,247,0.15); }
+  .cal-goal-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .cal-goal-content { flex: 1; min-width: 0; }
+  .cal-goal-label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .cal-goal-text { font-size: 13px; color: var(--text-primary); line-height: 1.6; }
+  .cal-goal-empty { font-size: 13px; color: var(--text-muted); font-style: italic; }
+
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .cal-nav { display: flex; align-items: center; gap: 10px; }
+  .cal-month-label { font-size: 20px; font-weight: 700; min-width: 130px; text-align: center; }
+  .cal-nav-btn {
+    width: 34px; height: 34px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: white;
+    cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; color: var(--text-secondary);
+  }
+  .cal-nav-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+  .cal-legend { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .cal-legend span { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+  .cal-grid-header {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 3px; margin-bottom: 3px;
+  }
+  .cal-dow {
+    text-align: center; font-size: 11px; font-weight: 700;
+    color: var(--text-muted); padding: 6px 0;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .cal-dow.sat { color: #4F6EF7; }
+  .cal-dow.sun { color: #EF4444; }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-cell {
+    min-height: 84px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 6px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cal-cell:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(79,110,247,0.12); }
+  .cal-cell.other-month { background: var(--bg); opacity: 0.45; pointer-events: none; }
+  .cal-cell.today { border-color: var(--primary); border-width: 2px; }
+  .cal-cell.has-entry { background: #FAFBFF; }
+  .cal-cell.sat:not(.other-month) { background: #F8F9FF; }
+  .cal-cell.sun:not(.other-month) { background: #FFF8F8; }
+
+  .cal-date {
+    font-size: 12px; font-weight: 600;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 3px; line-height: 1;
+  }
+  .cal-cell.today .cal-date { background: var(--primary); color: white; }
+  .cal-cell.sat .cal-date { color: #4F6EF7; }
+  .cal-cell.sun .cal-date { color: #EF4444; }
+
+  .cal-entry-chip {
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+    line-height: 1.4;
+  }
+  .chip-pending  { background: #FEF9C3; color: #92400E; }
+  .chip-correct  { background: #DCFCE7; color: #14532D; }
+  .chip-incorrect{ background: #FEE2E2; color: #7F1D1D; }
+
+  .cal-trade-row {
+    display: flex; align-items: center; gap: 3px;
+    margin-bottom: 2px;
+  }
+  .cal-trade-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0;
+  }
+
+  /* Mobile calendar */
+  @media (max-width: 640px) {
+    .cal-cell { min-height: 52px; padding: 4px; }
+    .cal-entry-chip { display: none; }
+    .cal-trade-row { display: none; }
+    .cal-cell.has-entry::after {
+      content: '●'; font-size: 7px;
+      color: var(--primary);
+      position: absolute; bottom: 3px; right: 4px;
+    }
+    .cal-month-label { font-size: 16px; min-width: 100px; }
+  }
+
+  /* Hypothesis status buttons */
+  .hypothesis-status-btn {
+    padding: 6px 13px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; background: white;
+    transition: all 0.15s; color: var(--text-secondary);
+  }
+  .hypothesis-status-btn:hover { border-color: var(--primary); }
+  .hypothesis-status-btn[data-status="pending"].active  { border-color: #F59E0B; background: #FFFBEB; color: #92400E; }
+  .hypothesis-status-btn[data-status="correct"].active  { border-color: var(--success); background: var(--success-light); color: #14532D; }
+  .hypothesis-status-btn[data-status="incorrect"].active{ border-color: var(--danger); background: var(--danger-light); color: #7F1D1D; }
+
+  /* Monthly modal tabs */
+  .monthly-tab-bar { display: flex; gap: 4px; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+  .monthly-tab {
+    flex: 1; padding: 8px 4px; border: none;
+    border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 500;
+    background: transparent; color: var(--text-secondary);
+    transition: all 0.15s; font-family: inherit;
+  }
+  .monthly-tab.active { background: white; color: var(--primary); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  /* Search */
+  .cal-search-bar { display: flex; gap: 8px; margin-top: 20px; margin-bottom: 12px; }
+  .cal-search-item {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    cursor: pointer; transition: box-shadow 0.15s;
+    margin-bottom: 8px;
+  }
+  .cal-search-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-color: var(--primary); }
+
+  mark { background: #FEF9C3; border-radius: 2px; padding: 0 1px; }
 </style>
 </head>
 <body>
@@ -474,6 +624,7 @@
     <button class="nav-tab active" onclick="showPage('dashboard')" id="tab-dashboard">📈 ダッシュボード</button>
     <button class="nav-tab" onclick="showPage('open')" id="tab-open">🔓 保有中 <span id="open-count-badge" style="background:var(--primary);color:white;border-radius:10px;padding:1px 6px;font-size:11px;display:none"></span></button>
     <button class="nav-tab" onclick="showPage('history')" id="tab-history">📜 履歴</button>
+    <button class="nav-tab" onclick="showPage('calendar')" id="tab-calendar">📅 カレンダー</button>
   </div>
   <div class="nav-actions">
     <button class="btn-new" onclick="openEntryModal()">＋ 新規エントリー</button>
@@ -625,6 +776,84 @@
       </div>
     </div>
   </div>
+
+  <!-- ========== CALENDAR PAGE ========== -->
+  <div class="page" id="page-calendar">
+    <div class="page-header">
+      <div>
+        <div class="page-title">📅 投資戦略 <span class="gradient-text">カレンダー</span></div>
+        <div class="page-subtitle">思考プロセスと行動を日次・月次で記録・分析</div>
+      </div>
+    </div>
+
+    <!-- Monthly Banners -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px" id="cal-banners">
+
+      <!-- Goal Banner -->
+      <div class="cal-goal-banner" style="margin-bottom:0" onclick="openMonthlyModal();switchMonthlyTab('goal')">
+        <div class="cal-goal-icon">🎯</div>
+        <div class="cal-goal-content">
+          <div class="cal-goal-label">今月の目標 · Monthly Goal</div>
+          <div id="cal-goal-text" class="cal-goal-empty">クリックして今月の目標を設定...</div>
+          <div id="cal-goal-sub" style="display:none;margin-top:6px;font-size:12px;color:var(--text-secondary)"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="flex-shrink:0;align-self:flex-start" onclick="event.stopPropagation();openMonthlyModal();switchMonthlyTab('goal')">✏️</button>
+      </div>
+
+      <!-- Review Banner -->
+      <div class="cal-goal-banner" style="margin-bottom:0;background:linear-gradient(135deg,#ECFDF5,#F0FDF4);border-color:#A7F3D0" onclick="openMonthlyModal();switchMonthlyTab('review')">
+        <div class="cal-goal-icon">📊</div>
+        <div class="cal-goal-content">
+          <div class="cal-goal-label" style="color:var(--success)">今月の振り返り · Monthly Review</div>
+          <div id="cal-review-text" class="cal-goal-empty">クリックして月末振り返りを記録...</div>
+          <div id="cal-review-stats" style="display:none;margin-top:8px;display:flex;gap:12px;flex-wrap:wrap"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="flex-shrink:0;align-self:flex-start" onclick="event.stopPropagation();openMonthlyModal();switchMonthlyTab('review')">✏️</button>
+      </div>
+
+    </div>
+
+    <!-- Mobile: stack banners -->
+    <style>@media(max-width:640px){#cal-banners{grid-template-columns:1fr}}</style>
+
+    <!-- Calendar Header -->
+    <div class="cal-header">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="calPrevMonth()">◀</button>
+        <div class="cal-month-label" id="cal-month-label">—</div>
+        <button class="cal-nav-btn" onclick="calNextMonth()">▶</button>
+        <button class="btn btn-secondary btn-sm" onclick="calGoToday()">今日</button>
+      </div>
+      <div class="cal-legend">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FEF9C3;border:1px solid #F59E0B"></span> ⏳ 検証中</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#DCFCE7;border:1px solid #10B981"></span> ✅ 的中</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FEE2E2;border:1px solid #EF4444"></span> ❌ 外れ</span>
+        <span><span class="cal-trade-dot" style="width:8px;height:8px;background:var(--primary)"></span> トレード</span>
+      </div>
+    </div>
+
+    <!-- Day of week -->
+    <div class="cal-grid-header">
+      <div class="cal-dow">月</div>
+      <div class="cal-dow">火</div>
+      <div class="cal-dow">水</div>
+      <div class="cal-dow">木</div>
+      <div class="cal-dow">金</div>
+      <div class="cal-dow sat">土</div>
+      <div class="cal-dow sun">日</div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="cal-grid" id="cal-grid"></div>
+
+    <!-- Search -->
+    <div class="cal-search-bar">
+      <input class="form-input" style="flex:1" id="cal-search"
+        placeholder="🔍 仮説・トピックをキーワード検索（例:「水質改善」「半導体」）..."
+        oninput="calSearch(this.value)">
+    </div>
+    <div id="cal-search-results"></div>
+  </div>
 </main>
 
 <!-- ========== ENTRY MODAL ========== -->
@@ -742,6 +971,133 @@
   </div>
 </div>
 
+<!-- ========== DAILY JOURNAL MODAL ========== -->
+<div class="modal-overlay" id="daily-modal">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="daily-modal-title">📅 Daily Journal</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:3px" id="daily-modal-date"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-danger btn-sm" id="daily-delete-btn" style="display:none" onclick="deleteDailyEntry()">🗑 削除</button>
+        <button class="modal-close" onclick="closeDailyModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- Trade activity for this day -->
+    <div id="daily-trades-section" style="display:none;margin-bottom:16px">
+      <div class="section-title" style="margin-top:0;margin-bottom:8px">この日のトレード活動</div>
+      <div id="daily-trades-list"></div>
+    </div>
+
+    <form id="daily-form" onsubmit="submitDailyEntry(event)">
+      <input type="hidden" id="df-date">
+      <input type="hidden" id="df-id">
+
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label">📌 トピック <span class="required">*</span></label>
+        <input class="form-input" id="df-topic" placeholder="例: 7203 トヨタ / 米国金利動向 / 半導体セクター全般" required>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label">💡 自分の仮説</label>
+        <textarea class="form-textarea" id="df-hypothesis" style="min-height:72px"
+          placeholder="例: 水質改善技術はアクアリウム市場拡大で価値が上がる。需要増加に伴い関連銘柄は上昇トレンドに乗る可能性がある。"></textarea>
+        <div style="margin-top:8px">
+          <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">仮説ステータス</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="hypothesis-status-btn" data-status="pending" onclick="setHypothesisStatus('pending')">⏳ 検証中</button>
+            <button type="button" class="hypothesis-status-btn" data-status="correct" onclick="setHypothesisStatus('correct')">✅ 的中</button>
+            <button type="button" class="hypothesis-status-btn" data-status="incorrect" onclick="setHypothesisStatus('incorrect')">❌ 外れ</button>
+          </div>
+          <input type="hidden" id="df-hypothesis-status" value="pending">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label">⚡ 具体的な行動</label>
+        <textarea class="form-textarea" id="df-action" style="min-height:60px"
+          placeholder="例: 〇〇株の財務諸表を分析。PER・PBRを確認し割安と判断。買い注文を入れた。"></textarea>
+      </div>
+
+      <div class="form-group" style="margin-bottom:4px">
+        <label class="form-label">💬 気づき・感情</label>
+        <textarea class="form-textarea" id="df-insight" style="min-height:60px"
+          placeholder="例: 世界情勢の影響で下がったが、冷静に判断して保有継続。焦らずにいられた。感情に流されなかったのは良かった。"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeDailyModal()">キャンセル</button>
+        <button type="submit" class="btn btn-primary">💾 保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ========== MONTHLY MODAL ========== -->
+<div class="modal-overlay" id="monthly-modal">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <div class="modal-title" id="monthly-modal-title">🗓 月間プランニング</div>
+      <button class="modal-close" onclick="closeMonthlyModal()">✕</button>
+    </div>
+
+    <div class="monthly-tab-bar">
+      <button type="button" id="monthly-tab-goal" class="monthly-tab active" onclick="switchMonthlyTab('goal')">🎯 月間目標</button>
+      <button type="button" id="monthly-tab-review" class="monthly-tab" onclick="switchMonthlyTab('review')">📊 月末振り返り</button>
+    </div>
+
+    <form id="monthly-form" onsubmit="submitMonthly(event)">
+      <input type="hidden" id="mf-yearmonth">
+
+      <!-- Goal section -->
+      <div id="monthly-goal-section">
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">📋 今月の投資方針</label>
+          <textarea class="form-textarea" id="mf-policy" style="min-height:72px"
+            placeholder="例: バリュー投資中心。割安な内需株を狙う。マクロ環境の変化に注目し、セクターローテーションを意識する。"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">🔭 注力セクター</label>
+          <input class="form-input" id="mf-sectors" placeholder="例: 半導体、ヘルスケア、再生可能エネルギー">
+        </div>
+        <div class="form-group" style="margin-bottom:4px">
+          <label class="form-label">⚖️ 自分に課すルール</label>
+          <textarea class="form-textarea" id="mf-rules" style="min-height:72px"
+            placeholder="例: 感情的な売買をゼロにする / 損切りラインを必ず守る / エントリー前に必ず根拠を言語化する"></textarea>
+        </div>
+      </div>
+
+      <!-- Review section -->
+      <div id="monthly-review-section" style="display:none">
+        <!-- Stats summary -->
+        <div id="monthly-stats-summary" style="background:var(--bg);border-radius:12px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center"></div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">🏆 目標達成度</label>
+          <textarea class="form-textarea" id="mf-achievement" style="min-height:72px"
+            placeholder="例: 感情的な売買は2回あった。損切りルールは80%守れた。概ね目標に沿ったトレードができた。"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">😔 最大の反省点</label>
+          <textarea class="form-textarea" id="mf-reflection" style="min-height:72px"
+            placeholder="例: 金曜日の引け前に焦って飛び乗り、損失を出した。週末の相場観が甘かった。"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:4px">
+          <label class="form-label">🚀 翌月への改善案</label>
+          <textarea class="form-textarea" id="mf-next" style="min-height:72px"
+            placeholder="例: 金曜後場はノートレードルールを設ける。相場観の記録頻度を週3回以上に増やす。"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeMonthlyModal()">キャンセル</button>
+        <button type="submit" class="btn btn-primary">💾 保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
@@ -793,6 +1149,7 @@ function showPage(name) {
   if (name === 'dashboard') renderDashboard();
   if (name === 'open') renderOpen();
   if (name === 'history') renderHistory();
+  if (name === 'calendar') renderCalendar();
 }
 
 // ==================== ENTRY MODAL ====================
@@ -1319,6 +1676,407 @@ function toast(msg, type) {
   el.className = 'toast show' + (type ? ' ' + type : '');
   clearTimeout(el._t);
   el._t = setTimeout(() => el.className = 'toast', 2800);
+}
+
+// ==================== CALENDAR DATA ====================
+const CAL_KEY     = 'trade_emotion_cal_v1';
+const MONTHLY_KEY = 'trade_emotion_monthly_v1';
+
+function loadCalData()    { try { return JSON.parse(localStorage.getItem(CAL_KEY)) || []; } catch(e) { return []; } }
+function saveCalData()    { localStorage.setItem(CAL_KEY, JSON.stringify(calEntries)); }
+function loadMonthlyData(){ try { return JSON.parse(localStorage.getItem(MONTHLY_KEY)) || {}; } catch(e) { return {}; } }
+function saveMonthlyData(){ localStorage.setItem(MONTHLY_KEY, JSON.stringify(monthlyData)); }
+
+let calEntries  = loadCalData();
+let monthlyData = loadMonthlyData();
+
+const _now = new Date();
+let calViewYear  = _now.getFullYear();
+let calViewMonth = _now.getMonth(); // 0-indexed
+
+// ==================== CALENDAR RENDER ====================
+function renderCalendar() {
+  const year = calViewYear, month = calViewMonth;
+  document.getElementById('cal-month-label').textContent = `${year}年${month + 1}月`;
+
+  const ym = `${year}-${String(month + 1).padStart(2, '0')}`;
+  const monthly = monthlyData[ym];
+  // --- Goal banner ---
+  const goalEl = document.getElementById('cal-goal-text');
+  const goalSub = document.getElementById('cal-goal-sub');
+  if (monthly && monthly.goalPolicy) {
+    goalEl.className = 'cal-goal-text';
+    const txt = monthly.goalPolicy;
+    goalEl.textContent = txt.length > 70 ? txt.slice(0, 70) + '…' : txt;
+    if (monthly.goalSectors || monthly.goalRules) {
+      goalSub.style.display = 'block';
+      goalSub.innerHTML = [
+        monthly.goalSectors ? `🔭 ${monthly.goalSectors.slice(0,40)}` : '',
+        monthly.goalRules   ? `⚖️ ${monthly.goalRules.slice(0,40)}` : '',
+      ].filter(Boolean).join('<br>');
+    } else {
+      goalSub.style.display = 'none';
+    }
+  } else {
+    goalEl.className = 'cal-goal-empty';
+    goalEl.textContent = 'クリックして今月の目標を設定...';
+    goalSub.style.display = 'none';
+  }
+
+  // --- Review banner ---
+  const reviewEl    = document.getElementById('cal-review-text');
+  const reviewStats = document.getElementById('cal-review-stats');
+  // Compute this month's trade stats
+  const closedThis  = trades.filter(t => t.status === 'closed' && t.closedAt?.slice(0,7) === ym);
+  const mWins = closedThis.filter(t => t.pnl > 0).length;
+  const mPnl  = closedThis.reduce((s, t) => s + (t.pnl || 0), 0);
+  const mDisc = closedThis.filter(t => t.disciplineKept !== null);
+  const mDiscPct = mDisc.length
+    ? (mDisc.filter(t => t.disciplineKept).length / mDisc.length * 100).toFixed(0) + '%' : null;
+
+  if (closedThis.length > 0) {
+    reviewStats.style.display = 'flex';
+    reviewStats.innerHTML = `
+      <span style="font-size:12px;font-weight:700;color:${mPnl>=0?'var(--success)':'var(--danger)'}">
+        ${mPnl>=0?'+':''}¥${fmtNum(Math.round(mPnl))}
+      </span>
+      <span style="font-size:12px;color:var(--text-secondary)">
+        勝率 ${closedThis.length ? (mWins/closedThis.length*100).toFixed(0)+'%' : '—'}
+        (${mWins}勝${closedThis.length-mWins}敗)
+      </span>
+      ${mDiscPct ? `<span style="font-size:12px;color:var(--primary)">規律 ${mDiscPct}</span>` : ''}`;
+  } else {
+    reviewStats.style.display = 'none';
+  }
+  if (monthly && monthly.reviewAchievement) {
+    reviewEl.className = 'cal-goal-text';
+    const txt = monthly.reviewAchievement;
+    reviewEl.textContent = txt.length > 70 ? txt.slice(0, 70) + '…' : txt;
+  } else {
+    reviewEl.className = 'cal-goal-empty';
+    reviewEl.textContent = closedThis.length > 0
+      ? 'クリックして月末振り返りを記録...'
+      : 'トレードを記録すると統計が表示されます';
+  }
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const firstDay = new Date(year, month, 1);
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  // Monday-start: Sunday becomes 6
+  let startDow = firstDay.getDay() - 1;
+  if (startDow < 0) startDow = 6;
+
+  // Index entries & trades by date
+  const entryMap = {}, tradeMap = {};
+  for (const e of calEntries) {
+    if (!entryMap[e.date]) entryMap[e.date] = [];
+    entryMap[e.date].push(e);
+  }
+  for (const t of trades) {
+    const d = t.createdAt.slice(0, 10);
+    if (!tradeMap[d]) tradeMap[d] = [];
+    tradeMap[d].push(t);
+    if (t.closedAt && t.closedAt.slice(0, 10) !== d) {
+      const cd = t.closedAt.slice(0, 10);
+      if (!tradeMap[cd]) tradeMap[cd] = [];
+      tradeMap[cd].push(t);
+    }
+  }
+
+  const totalCells = Math.ceil((startDow + lastDate) / 7) * 7;
+  const cells = [];
+
+  for (let i = 0; i < totalCells; i++) {
+    const dayNum = i - startDow + 1;
+    const inMonth = dayNum >= 1 && dayNum <= lastDate;
+    const dow = i % 7; // 0=Mon … 6=Sun
+    const isSat = dow === 5, isSun = dow === 6;
+
+    if (!inMonth) {
+      cells.push(`<div class="cal-cell other-month"></div>`);
+      continue;
+    }
+
+    const dateStr = `${ym}-${String(dayNum).padStart(2, '0')}`;
+    const isToday   = dateStr === todayStr;
+    const hasEntry  = !!entryMap[dateStr]?.length;
+    const hasTrade  = !!tradeMap[dateStr]?.length;
+
+    let cls = 'cal-cell';
+    if (isToday)   cls += ' today';
+    if (isSat)     cls += ' sat';
+    if (isSun)     cls += ' sun';
+    if (hasEntry)  cls += ' has-entry';
+
+    let inner = `<div class="cal-date">${dayNum}</div>`;
+
+    if (hasTrade) {
+      const cnt = [...new Set(tradeMap[dateStr].map(t => t.id))].length;
+      inner += `<div class="cal-trade-row"><span class="cal-trade-dot" style="background:var(--primary)"></span><span style="font-size:10px;color:var(--primary);font-weight:600">${cnt}件</span></div>`;
+    }
+
+    if (hasEntry) {
+      for (const e of entryMap[dateStr].slice(0, 2)) {
+        const icon  = e.hypothesisStatus === 'correct' ? '✅' : e.hypothesisStatus === 'incorrect' ? '❌' : '⏳';
+        const chip  = e.hypothesisStatus === 'correct' ? 'chip-correct' : e.hypothesisStatus === 'incorrect' ? 'chip-incorrect' : 'chip-pending';
+        inner += `<span class="cal-entry-chip ${chip}">${icon} ${e.topic}</span>`;
+      }
+      if (entryMap[dateStr].length > 2) {
+        inner += `<span style="font-size:10px;color:var(--text-muted)">+${entryMap[dateStr].length - 2}件</span>`;
+      }
+    }
+
+    cells.push(`<div class="${cls}" onclick="openDailyModal('${dateStr}')">${inner}</div>`);
+  }
+
+  document.getElementById('cal-grid').innerHTML = cells.join('');
+}
+
+function calPrevMonth() {
+  calViewMonth--;
+  if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+  renderCalendar();
+}
+function calNextMonth() {
+  calViewMonth++;
+  if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+  renderCalendar();
+}
+function calGoToday() {
+  const n = new Date();
+  calViewYear = n.getFullYear(); calViewMonth = n.getMonth();
+  renderCalendar();
+}
+
+// ==================== DAILY MODAL ====================
+let editingDailyId = null;
+
+function openDailyModal(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const DOW = ['日','月','火','水','木','金','土'];
+  document.getElementById('daily-modal-date').textContent =
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${DOW[d.getDay()]}）`;
+
+  // Reset form
+  document.getElementById('df-date').value = dateStr;
+  document.getElementById('df-id').value   = '';
+  document.getElementById('df-topic').value      = '';
+  document.getElementById('df-hypothesis').value = '';
+  document.getElementById('df-action').value     = '';
+  document.getElementById('df-insight').value    = '';
+  setHypothesisStatus('pending');
+  document.getElementById('daily-delete-btn').style.display = 'none';
+  editingDailyId = null;
+
+  // Load existing entry
+  const existing = calEntries.filter(e => e.date === dateStr);
+  if (existing.length) {
+    const e = existing[0];
+    editingDailyId = e.id;
+    document.getElementById('df-id').value         = e.id;
+    document.getElementById('df-topic').value      = e.topic || '';
+    document.getElementById('df-hypothesis').value = e.hypothesis || '';
+    document.getElementById('df-action').value     = e.action || '';
+    document.getElementById('df-insight').value    = e.insight || '';
+    setHypothesisStatus(e.hypothesisStatus || 'pending');
+    document.getElementById('daily-delete-btn').style.display = 'inline-flex';
+  }
+
+  // Show trades for this day
+  const dayTrades = trades.filter(t =>
+    t.createdAt.slice(0,10) === dateStr ||
+    (t.closedAt && t.closedAt.slice(0,10) === dateStr)
+  );
+  const sec  = document.getElementById('daily-trades-section');
+  const list = document.getElementById('daily-trades-list');
+  if (dayTrades.length) {
+    sec.style.display = 'block';
+    const seen = new Set();
+    list.innerHTML = dayTrades.filter(t => { if (seen.has(t.id)) return false; seen.add(t.id); return true; })
+      .map(t => {
+        const dir = t.direction === 'buy' ? '▲' : '▼';
+        const pnlHtml = t.pnl !== null
+          ? `<span style="color:${t.pnl>=0?'var(--success)':'var(--danger)'};font-weight:700">&nbsp;${t.pnl>=0?'+':''}¥${fmtNum(Math.round(t.pnl))}</span>` : '';
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+          <span style="font-weight:700;color:${t.direction==='buy'?'var(--success)':'var(--danger)'}">${dir}</span>
+          <span style="font-weight:700">${t.symbol}</span>
+          <span style="color:var(--text-muted)">${t.symbolName || ''}</span>
+          <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">${t.status==='open'?'⏳ 保有中':'✅ 決済済'}${pnlHtml}</span>
+        </div>`;
+      }).join('');
+  } else {
+    sec.style.display = 'none';
+  }
+
+  document.getElementById('daily-modal').classList.add('open');
+}
+
+function closeDailyModal() {
+  document.getElementById('daily-modal').classList.remove('open');
+  editingDailyId = null;
+}
+
+function setHypothesisStatus(status) {
+  document.getElementById('df-hypothesis-status').value = status;
+  document.querySelectorAll('.hypothesis-status-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.status === status);
+  });
+}
+
+function submitDailyEntry(e) {
+  e.preventDefault();
+  const id = document.getElementById('df-id').value || genId();
+  const existing = calEntries.find(x => x.id === id);
+  const entry = {
+    id,
+    date:             document.getElementById('df-date').value,
+    topic:            document.getElementById('df-topic').value.trim(),
+    hypothesis:       document.getElementById('df-hypothesis').value.trim(),
+    hypothesisStatus: document.getElementById('df-hypothesis-status').value,
+    action:           document.getElementById('df-action').value.trim(),
+    insight:          document.getElementById('df-insight').value.trim(),
+    createdAt:  existing?.createdAt || new Date().toISOString(),
+    updatedAt:  new Date().toISOString(),
+  };
+  if (existing) {
+    calEntries[calEntries.findIndex(x => x.id === id)] = entry;
+  } else {
+    calEntries.unshift(entry);
+  }
+  saveCalData();
+  closeDailyModal();
+  renderCalendar();
+  toast('ジャーナルを保存しました！', 'success');
+}
+
+function deleteDailyEntry() {
+  if (!editingDailyId || !confirm('この記録を削除しますか？')) return;
+  calEntries = calEntries.filter(e => e.id !== editingDailyId);
+  saveCalData();
+  closeDailyModal();
+  renderCalendar();
+  toast('削除しました');
+}
+
+// ==================== MONTHLY MODAL ====================
+function openMonthlyModal() {
+  const ym = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}`;
+  document.getElementById('mf-yearmonth').value = ym;
+  document.getElementById('monthly-modal-title').textContent =
+    `🗓 ${calViewYear}年${calViewMonth + 1}月 プランニング`;
+
+  const data = monthlyData[ym] || {};
+  document.getElementById('mf-policy').value     = data.goalPolicy || '';
+  document.getElementById('mf-sectors').value    = data.goalSectors || '';
+  document.getElementById('mf-rules').value      = data.goalRules || '';
+  document.getElementById('mf-achievement').value= data.reviewAchievement || '';
+  document.getElementById('mf-reflection').value = data.reviewReflection || '';
+  document.getElementById('mf-next').value       = data.reviewNext || '';
+
+  // Stats summary for review tab
+  const closedThis = trades.filter(t => t.status === 'closed' && t.closedAt?.slice(0, 7) === ym);
+  const mWins = closedThis.filter(t => t.pnl > 0).length;
+  const mPnl  = closedThis.reduce((s, t) => s + (t.pnl || 0), 0);
+  const mDisc = closedThis.filter(t => t.disciplineKept !== null);
+  const mDiscPct = mDisc.length
+    ? (mDisc.filter(t => t.disciplineKept).length / mDisc.length * 100).toFixed(0) + '%'
+    : '—';
+  document.getElementById('monthly-stats-summary').innerHTML = `
+    <div style="padding:8px 0">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">月間損益</div>
+      <div style="font-size:18px;font-weight:700;color:${mPnl>=0?'var(--success)':'var(--danger)'}">${mPnl>=0?'+':''}¥${fmtNum(Math.round(mPnl))}</div>
+    </div>
+    <div style="padding:8px 0;border-left:1px solid var(--border);border-right:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">勝率</div>
+      <div style="font-size:18px;font-weight:700">${closedThis.length ? (mWins/closedThis.length*100).toFixed(0)+'%' : '—'}</div>
+      <div style="font-size:11px;color:var(--text-muted)">${mWins}勝 ${closedThis.length-mWins}敗</div>
+    </div>
+    <div style="padding:8px 0">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">規律遵守率</div>
+      <div style="font-size:18px;font-weight:700;color:var(--primary)">${mDiscPct}</div>
+    </div>`;
+
+  switchMonthlyTab('goal');
+  document.getElementById('monthly-modal').classList.add('open');
+}
+
+function closeMonthlyModal() {
+  document.getElementById('monthly-modal').classList.remove('open');
+}
+
+function switchMonthlyTab(tab) {
+  document.getElementById('monthly-goal-section').style.display   = tab === 'goal' ? 'block' : 'none';
+  document.getElementById('monthly-review-section').style.display = tab === 'review' ? 'block' : 'none';
+  document.getElementById('monthly-tab-goal').classList.toggle('active',   tab === 'goal');
+  document.getElementById('monthly-tab-review').classList.toggle('active', tab === 'review');
+}
+
+function submitMonthly(e) {
+  e.preventDefault();
+  const ym = document.getElementById('mf-yearmonth').value;
+  monthlyData[ym] = {
+    ...monthlyData[ym],
+    goalPolicy:        document.getElementById('mf-policy').value.trim(),
+    goalSectors:       document.getElementById('mf-sectors').value.trim(),
+    goalRules:         document.getElementById('mf-rules').value.trim(),
+    reviewAchievement: document.getElementById('mf-achievement').value.trim(),
+    reviewReflection:  document.getElementById('mf-reflection').value.trim(),
+    reviewNext:        document.getElementById('mf-next').value.trim(),
+  };
+  saveMonthlyData();
+  closeMonthlyModal();
+  renderCalendar();
+  toast('月間プランを保存しました！', 'success');
+}
+
+// ==================== CALENDAR SEARCH ====================
+function calSearch(query) {
+  const resultEl = document.getElementById('cal-search-results');
+  if (!query.trim()) { resultEl.innerHTML = ''; return; }
+  const q = query.toLowerCase();
+  const results = calEntries.filter(e =>
+    e.topic?.toLowerCase().includes(q) ||
+    e.hypothesis?.toLowerCase().includes(q) ||
+    e.action?.toLowerCase().includes(q) ||
+    e.insight?.toLowerCase().includes(q)
+  );
+  if (!results.length) {
+    resultEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:14px">「${query}」に一致する記録はありません</div>`;
+    return;
+  }
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const hl  = text => {
+    if (!text) return '';
+    return esc(text).replace(new RegExp(esc(query), 'gi'), m => `<mark>${m}</mark>`);
+  };
+  resultEl.innerHTML =
+    `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">${results.length}件の記録が見つかりました</div>` +
+    results.map(e => {
+      const d = new Date(e.date + 'T00:00:00');
+      const dateLabel = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+      const icon = e.hypothesisStatus === 'correct' ? '✅' : e.hypothesisStatus === 'incorrect' ? '❌' : '⏳';
+      const statusLabel = e.hypothesisStatus === 'correct' ? '的中' : e.hypothesisStatus === 'incorrect' ? '外れ' : '検証中';
+      const chipCls = e.hypothesisStatus === 'correct' ? 'chip-correct' : e.hypothesisStatus === 'incorrect' ? 'chip-incorrect' : 'chip-pending';
+      return `<div class="cal-search-item" onclick="openDailyModal('${e.date}');calGoDate('${e.date}')">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+          <span style="font-size:14px;font-weight:700">${hl(e.topic)}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="cal-entry-chip ${chipCls}" style="display:inline-block;margin:0">${icon} ${statusLabel}</span>
+            <span style="font-size:12px;color:var(--text-muted)">${dateLabel}</span>
+          </div>
+        </div>
+        ${e.hypothesis ? `<div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;line-height:1.5">💡 ${hl(e.hypothesis.slice(0, 100))}${e.hypothesis.length>100?'…':''}</div>` : ''}
+        ${e.action  ? `<div style="font-size:12px;color:var(--text-muted)">⚡ ${hl(e.action.slice(0,80))}${e.action.length>80?'…':''}</div>` : ''}
+      </div>`;
+    }).join('');
+}
+
+function calGoDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  calViewYear = d.getFullYear();
+  calViewMonth = d.getMonth();
+  renderCalendar();
 }
 
 // ==================== INIT ====================
